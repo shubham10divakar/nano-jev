@@ -9,6 +9,49 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0%20code%20%7C%20MIT%20weights-green)](#licence)
 [![Status](https://img.shields.io/badge/status-stable-brightgreen)](https://github.com/shubham10divakar/nano-jev/blob/main/CHANGELOG.md)
 [![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/shubham10divakar/nano-jev/blob/main/examples/kaggle_smoke_test.ipynb)
+[![Published](https://img.shields.io/badge/published-ICCK%20TIS%202026%20%28peer--reviewed%29-red)](https://doi.org/10.62762/tis.2026.197904)
+[![DOI](https://img.shields.io/badge/DOI-10.62762%2Ftis.2026.197904-blue)](https://doi.org/10.62762/tis.2026.197904)
+
+## 📄 Published paper
+
+> **nano-jev is described in a peer-reviewed journal article.** The paper went through
+> review and revision and was published in *ICCK Transactions on Intelligent Systematics*
+> in November 2026. The model, training recipe and evaluation in this repository are the
+> ones reported there.
+
+**Nano-jev: Calibrated Cross-Encoder Micro-Decisions for Retrieval-Augmented Generation with Confidence Cascading**
+
+Subham Divakar, Rojalina Priyadarshini
+
+*ICCK Transactions on Intelligent Systematics*, 3(4):245, November 2026 ·
+DOI: [10.62762/tis.2026.197904](https://doi.org/10.62762/tis.2026.197904)
+
+<details>
+<summary><b>Abstract</b></summary>
+
+Retrieval-Augmented Generation (RAG) pipelines repeatedly make small judgments, such as
+whether a passage is relevant, whether the retrieved context is sufficient and whether an
+answer is grounded. These are usually delegated to the generating large language model
+(LLM), at notable latency and cost, or to score thresholds without a probabilistic
+interpretation. We study nano-jev, a 33.4M-parameter cross-encoder that treats relevance
+(3-way), sufficiency and groundedness (binary) as typed, closed-set classification problems
+and returns temperature-calibrated probabilities. Each (question, option, context) triple is
+scored by a single-logit head, which makes predictions invariant to option order. On held-out
+halves of the HotpotQA, SQuAD 2.0 and MultiNLI validation sets, nano-jev reaches mean
+accuracies of 0.812 (relevance), 0.843 (sufficiency) and 0.841 (groundedness) over five
+seeds, comparable to a 1-pass classifier trained on the same data, which is 2.5× faster.
+Dedicated checkers such as MiniCheck remain stronger on groundedness (0.866). nano-jev runs
+55–93× faster than a prompted 4B-parameter LLM. On unseen datasets (MuSiQue, VitaminC),
+accuracy drops by 15–20 points and ECE rises from about 0.03 to about 0.17, so target-domain
+re-calibration is advisable. A confidence cascade that escalates uncertain decisions to the
+LLM improves in-distribution groundedness (0.868 vs. 0.841, p=0.02) with about a quarter of
+decisions escalated, but trades accuracy for latency out of distribution. In a small
+end-to-end test, nano-jev relevance filtering improves HotpotQA answer F1 by 2.1 points at
+about 39 ms … ([read the full paper](https://doi.org/10.62762/tis.2026.197904))
+
+</details>
+
+If you use nano-jev, please [cite the paper](#citation).
 
 > Jev-style decision model. Independent; not affiliated with TypeSafe AI or the NanoJev
 > GitHub project.
@@ -325,3 +368,27 @@ model_cards/    Hugging Face model card per released version
 - Train on open-ended option sets so custom `decide()` calls get useful probabilities.
 - A `next_action` decision (answer / retrieve more / rewrite / decompose / abstain) for agentic RAG loops.
 - A larger model that reads the query and all chunks in one pass.
+
+## Citation
+
+If you use nano-jev in your work, please cite:
+
+> Subham Divakar and Rojalina Priyadarshini. 2026. Nano-jev: Calibrated Cross-Encoder
+> Micro-Decisions for Retrieval-Augmented Generation with Confidence Cascading.
+> *ICCK Transactions on Intelligent Systematics*, 3(4):245.
+> https://doi.org/10.62762/tis.2026.197904
+
+```bibtex
+@article{divakar2026nanojev,
+  title   = {Nano-jev: Calibrated Cross-Encoder Micro-Decisions for Retrieval-Augmented Generation with Confidence Cascading},
+  author  = {Divakar, Subham and Priyadarshini, Rojalina},
+  journal = {ICCK Transactions on Intelligent Systematics},
+  volume  = {3},
+  number  = {4},
+  pages   = {245},
+  year    = {2026},
+  month   = nov,
+  doi     = {10.62762/tis.2026.197904},
+  url     = {https://doi.org/10.62762/tis.2026.197904}
+}
+```
