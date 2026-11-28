@@ -43,6 +43,7 @@ Homepage = "https://github.com/shubham10divakar/nano-jev"
 Repository = "https://github.com/shubham10divakar/nano-jev"
 Issues = "https://github.com/shubham10divakar/nano-jev/issues"
 Model = "https://huggingface.co/sdmlai/nano-jev"
+Paper = "https://doi.org/10.62762/tis.2026.197904"
 
 [tool.hatch.version]
 path = "nanojev/__init__.py"

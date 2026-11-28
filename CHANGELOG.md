@@ -4,6 +4,14 @@ Package versions (PyPI `nano-jev`) and weight versions (Hugging Face `sdmlai/nan
 tags) are listed together. Every released weight version stays available:
 `nanojev.load("v0.1")` keeps working after newer releases.
 
+## 1.0.1 — weights v1.0 (2026-11-28)
+
+- Documentation only: the README (PyPI page) now links the published, peer-reviewed paper
+  (*ICCK Transactions on Intelligent Systematics* 3(4):245, 2026,
+  DOI [10.62762/tis.2026.197904](https://doi.org/10.62762/tis.2026.197904)) and gives a
+  BibTeX citation. Adds a `Paper` project URL.
+- No code or weight changes; default weights are still `v1.0`.
+
 ## 1.0.0 — weights v1.0 (2026-09-25) — stable
 
 - **New default weights `v1.0`**: 33.4M MiniLM-L12 cross-encoder from

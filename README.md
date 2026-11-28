@@ -73,7 +73,7 @@ Use it for the small decisions an agentic RAG loop makes over and over:
 
 | | |
 |---|---|
-| Package | `nano-jev` 1.0.0 on [PyPI](https://pypi.org/project/nano-jev/) (import `nanojev`, command `nano-jev`) |
+| Package | `nano-jev` 1.0.1 on [PyPI](https://pypi.org/project/nano-jev/) (import `nanojev`, command `nano-jev`) |
 | Weights | [`sdmlai/nano-jev`](https://huggingface.co/sdmlai/nano-jev): **`v1.0`** (default) and `v0.1`, downloaded automatically on first use |
 | Model (v1.0) | MiniLM cross-encoder, 12 layers, hidden size 384, **33.4M parameters**, max 512 tokens |
 | Test accuracy | relevance **0.815**, sufficient **0.845**, grounded **0.844** ([results](#results)) |

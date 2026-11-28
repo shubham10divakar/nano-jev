@@ -6,7 +6,7 @@
     nanojev.list_models()       # versions on the Hub + which are downloaded
 """
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 from .registry import (DEFAULT_REPO, DEFAULT_VERSION, get_selected, list_models,  # noqa: E402
                        set_selected)
